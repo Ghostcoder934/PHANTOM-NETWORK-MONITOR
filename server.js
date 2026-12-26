@@ -35,7 +35,16 @@ app.get("/api/devices", (req, res) => {
         devices: []
     });
 });
-
+// SPEED TEST UPLOAD
+app.post("/api/speed-upload",
+    express.raw({
+        type: "application/octet-stream",
+        limit: "2mb"
+    }),
+    (req, res) => {
+        res.json({ received: req.body.length });
+    }
+);
 // START SERVER
 app.listen(PORT, () => {
     console.log("PHANTOM NETWORK MONITOR");

@@ -165,8 +165,8 @@ async function getTrafficData() {
     return;
 }
 
-        updateText("download-speed", download.toFixed(2) + " Mbps");
-        updateText("upload-speed", upload.toFixed(2) + " Mbps");
+        updateText("download-speed", "Unavailable");
+        updateText("upload-speed", "Unavailable");
 
     } catch (error) {
         console.log("Traffic error:", error);
@@ -271,4 +271,61 @@ function startPhantom() {
 
 // START WHEN THE PAGE LOADS
 document.addEventListener("DOMContentLoaded", startPhantom);
+// RUN SPEED TEST
+async function runSpeedTest() {
+    const status = document.getElementById("speed-status");
 
+    status.textContent = "Testing connection...";
+
+    try {
+        // DOWNLOAD TEST
+        let start = Date.now();
+
+        const response = await fetch("/speed-test-file.bin?t=" + start, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) throw new Error("Download failed");
+
+        const file = await response.arrayBuffer();
+        let seconds = (Date.now() - start) / 1000;
+
+        const download = (file.byteLength * 8) / seconds / 1000000;
+
+        // UPLOAD TEST
+        const data = new Uint8Array(512 * 1024);
+
+        for (let i = 0; i < data.length; i += 65536) {
+            crypto.getRandomValues(data.subarray(i, i + 65536));
+        }
+
+        start = Date.now();
+
+        const uploadResponse = await fetch("/api/speed-upload", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/octet-stream"
+            },
+            body: data
+        });
+
+        if (!uploadResponse.ok) {
+    throw new Error("Upload failed: " + uploadResponse.status);
+}
+
+        await uploadResponse.json();
+
+        seconds = (Date.now() - start) / 1000;
+
+        const upload = (data.length * 8) / seconds / 1000000;
+
+        updateText("download-speed", download.toFixed(2) + " Mbps");
+        updateText("upload-speed", upload.toFixed(2) + " Mbps");
+
+        status.textContent = "Speed test complete.";
+
+    } catch (error) {
+        console.log("Speed test error:", error);
+        status.textContent = "Speed test failed.";
+    }
+}
