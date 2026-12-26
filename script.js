@@ -93,10 +93,10 @@ async function getNetworkData() {
         updateText("network-status", data.status);
         updateText("security-status", data.status);
 
-        updateText("hostname", data.hostname);
-        updateText("platform", data.platform);
-        updateText("browser", getBrowserName());
-        updateText("uptime", formatUptime(data.uptime));
+        updateText("hostname", "Cloud Server");
+updateText("platform", data.platform);
+updateText("browser", getBrowserName());
+updateText("uptime", "Unavailable");
         updateText("interface-count", data.interfaceCount);
 
         const address = data.addresses?.[0]?.address || "Unavailable";
@@ -159,13 +159,11 @@ async function getTrafficData() {
 
         if (!response.ok) throw new Error("Traffic error");
 
-        let download = 0;
-        let upload = 0;
-
-        data.traffic.forEach(network => {
-            download += network.downloadMbps || 0;
-            upload += network.uploadMbps || 0;
-        });
+        if (data.status === "UNAVAILABLE") {
+    updateText("download-speed", "Unavailable");
+    updateText("upload-speed", "Unavailable");
+    return;
+}
 
         updateText("download-speed", download.toFixed(2) + " Mbps");
         updateText("upload-speed", upload.toFixed(2) + " Mbps");
@@ -216,7 +214,7 @@ async function getDevices() {
         list.replaceChildren();
 
         if (!data.devices || data.devices.length === 0) {
-            list.textContent = "No devices found yet.";
+            list.textContent = "Device discovery is unavailable on the public server.";
             return;
         }
 
