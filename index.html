@@ -2,218 +2,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHANTOM | Network Monitor</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>PHANTOM | Network Monitor</title>
+<link rel="stylesheet" href="style.css">
 
+<style>
+.page-section { display: none; }
+.page-section.active { display: block; }
+</style>
+</head>
+
+<body>
 <div class="app">
 
-    <header class="topbar">
-        <div class="brand">
-            <span class="brand-icon">◈</span>
-            PHANTOM<span class="blue">.NET</span>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">◈</span>
+        <span>PHANTOM<span class="brand-dot">.NET</span></span>
+    </div>
+
+    <div class="topbar-right">
+        <span class="system-status"><span class="status-dot"></span> LOCAL MONITOR</span>
+        <time id="clock">--:--:--</time>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <button class="nav-item active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav-item" data-page="network">⌁ Network Monitor</button>
+    <button class="nav-item" data-page="devices">▦ Connected Devices</button>
+    <button class="nav-item" data-page="activity">≋ Activity Logs</button>
+    <button class="nav-item" data-page="security">⬡ Security Center</button>
+
+    <p class="sidebar-label sidebar-label-lower">SYSTEM</p>
+
+    <button class="nav-item" data-page="settings">⚙ Settings</button>
+    <button class="nav-item" data-page="about">ⓘ About PHANTOM</button>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span> Monitoring locally
+    </div>
+</aside>
+
+<main class="main">
+
+<section class="page-section active" id="dashboard-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">OVERVIEW / SYSTEM</p>
+            <h1>Network Overview</h1>
+            <p class="page-description">Real-time system network monitoring.</p>
         </div>
+        <span class="live-label"><span class="status-dot"></span> LIVE MONITORING</span>
+    </div>
 
-        <div class="system-status">
-            <span class="pulse"></span>
-            SYSTEM ONLINE
-        </div>
+    <div class="stats">
+        <article class="stat-card">
+            <p class="stat-label">CONNECTION</p>
+            <h2 class="stat-value" id="connection">CHECKING</h2>
+            <p class="stat-note">Local network status</p>
+        </article>
 
-        <div class="clock" id="clock">00:00:00</div>
-    </header>
+        <article class="stat-card">
+            <p class="stat-label">LOCAL IP ADDRESS</p>
+            <h2 class="stat-value" id="ip">--</h2>
+            <p class="stat-note">Detected IPv4 address</p>
+        </article>
 
-    <aside class="sidebar">
-        <div class="side-title">MAIN MENU</div>
-        <div class="nav-item active" data-page="dashboard">Dashboard</div>
-        <div class="nav-item" data-page="network">Network Monitor</div>
-        <div class="nav-item" data-page="devices">Devices</div>
-        <div class="nav-item" data-page="activity">Activity Logs</div>
-        <div class="nav-item" data-page="security">Security Center</div>
+        <article class="stat-card">
+            <p class="stat-label">DOWNLOAD SPEED</p>
+            <h2 class="stat-value" id="download-speed">0.00 Mbps</h2>
+            <p class="stat-note">Incoming network traffic speed</p>
+        </article>
 
-        <div class="side-title second">SYSTEM</div>
-        <div class="nav-item">⚙ Settings</div>
-        <div class="nav-item" data-page="about">About Phantom</div>
+        <article class="stat-card">
+            <p class="stat-label">UPLOAD SPEED</p>
+            <h2 class="stat-value" id="upload-speed">0.00 Mbps</h2>
+            <p class="stat-note">Outgoing network traffic speed</p>
+        </article>
+    </div>
 
-        <div class="sidebar-bottom">
-            <div class="small-dot"></div>
-            MONITORING ACTIVE
-        </div>
-    </aside>
-
-    <main class="main">
-
-        <div class="page-heading">
-            <div>
-                <h1>Network Overview</h1>
-                <p>Real-time system network intelligence</p>
-            </div>
-            <div class="live-tag">● LIVE MONITORING</div>
-        </div>
-
-        <section class="stats">
-
-            <div class="stat-card">
-                <div class="stat-label">CONNECTION STATUS</div>
-                <div class="stat-value green" id="connection">CHECKING</div>
-                <div class="stat-description">Local network connection</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">LOCAL IP ADDRESS</div>
-                <div class="stat-value" id="ip">---</div>
-                <div class="stat-description">Current network address</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">DOWNLOAD SPEED</div>
-                <div class="stat-value">-- <small>Mbps</small></div>
-                <div class="stat-description">Traffic monitor coming soon</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">UPLOAD SPEED</div>
-                <div class="stat-value">-- <small>Mbps</small></div>
-                <div class="stat-description">Traffic monitor coming soon</div>
-            </div>
-
-        </section>
-
-        <section class="dashboard-grid">
-
-            <div class="panel network-panel">
-                <div class="panel-heading">
-                    <h2>NETWORK TOPOLOGY</h2>
-                    <span class="panel-indicator">● VISUALIZATION</span>
-                </div>
-
-                <div class="network-visual">
-                    <div class="orbit orbit-one"></div>
-                    <div class="orbit orbit-two"></div>
-                    <div class="orbit orbit-three"></div>
-
-                    <div class="network-node node-one">ROUTER</div>
-                    <div class="network-node node-two">DEVICE 01</div>
-                    <div class="network-node node-three">DEVICE 02</div>
-                    <div class="network-node node-four">SERVER</div>
-
-                    <div class="central-node">
-                        <div class="central-inner">◈</div>
-                    </div>
-                </div>
-
-                <div class="visual-caption">
-                    PHANTOM NETWORK VISUALIZER
-                </div>
-            </div>
-
-            <div class="panel activity-panel">
-                <div class="panel-heading">
-                    <h2>SYSTEM ACTIVITY</h2>
-                    <span class="panel-indicator">● LIVE</span>
-                </div>
-
-                <div class="activity-list" id="activity">
-                    <div class="activity-item">
-                        <span class="activity-dot"></span>
-                        <div>
-                            <strong>Dashboard initialized</strong>
-                            <small>System interface loaded</small>
-                        </div>
-                    </div>
-
-                    <div class="activity-item">
-                        <span class="activity-dot"></span>
-                        <div>
-                            <strong>Monitoring interface ready</strong>
-                            <small>Waiting for network data</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <section class="panel information">
+    <div class="dashboard-grid">
+        <article class="panel topology-panel">
             <div class="panel-heading">
-                <h2>NETWORK INFORMATION</h2>
-                <span class="panel-indicator">SYSTEM DATA</span>
+                <div>
+                    <p class="eyebrow">CONNECTION VIEW</p>
+                    <h2>Network Layout</h2>
+                </div>
+                <span class="panel-tag">DATA DISPLAY</span>
             </div>
 
-            <div class="info-grid">
+            <div class="network-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+                <div class="network-core">◈</div>
+                <div class="network-node node-top">ROUTER</div>
+                <div class="network-node node-left">DEVICES</div>
+                <div class="network-node node-right">NETWORK</div>
+                <div class="network-node node-bottom">PHANTOM</div>
+                <div class="network-node node-middle">server</div>
+            </div>
+
+            <p class="panel-footnote">network layout</p>
+        </article>
+
+        <article class="panel activity-panel">
+            <div class="panel-heading">
                 <div>
-                    <small>HOSTNAME</small>
-                    <strong id="hostname">Loading...</strong>
-                </div>
-                <div>
-                    <small>PLATFORM</small>
-                    <strong id="platform">Loading...</strong>
-                </div>
-                <div>
-                    <small>BROWSER</small>
-                    <strong id="browser">Loading...</strong>
-                </div>
-                <div>
-                    <small>MONITOR STATUS</small>
-                    <strong class="green">INITIALIZED</strong>
+                    <p class="eyebrow">LATEST EVENTS</p>
+                    <h2>Activity Log</h2>
                 </div>
             </div>
-        </section>
-<!-- PHANTOM EXTRA PAGES -->
-
-<section class="extra-page" id="network-page" hidden>
-    <h1>NETWORK MONITOR</h1>
-    <p>Live information from your computer's network connection.</p>
-    <div class="panel">
-        <h2>Connection Details</h2>
-        <p>IP Address: <strong id="network-ip">Loading...</strong></p>
-        <p>Status: <strong id="network-status">Checking...</strong></p>
+            <div id="activity" class="activity-list"></div>
+        </article>
     </div>
+
+    <article class="panel system-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">DEVICE DETAILS</p>
+                <h2>System Information</h2>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item"><span>HOSTNAME</span><strong id="hostname">--</strong></div>
+            <div class="info-item"><span>PLATFORM</span><strong id="platform">--</strong></div>
+            <div class="info-item"><span>BROWSER</span><strong id="browser">--</strong></div>
+            <div class="info-item"><span>SYSTEM UPTIME</span><strong id="uptime">--</strong></div>
+            <div class="info-item"><span>NETWORK INTERFACES</span><strong id="interface-count">--</strong></div>
+        </div>
+    </article>
 </section>
 
-<section class="extra-page" id="devices-page" hidden>
-    <h1>DEVICES</h1>
-    <p>Network interfaces detected on this computer.</p>
-    <div class="panel" id="device-list">
-        Loading network interfaces...
+<section class="page-section" id="network-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">MONITORING / NETWORK</p>
+            <h1>Network Monitor</h1>
+            <p class="page-description">Network information detected on this computer.</p>
+        </div>
     </div>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">PRIMARY CONNECTION</p>
+                <h2 id="network-status">CHECKING</h2>
+            </div>
+            <span class="panel-tag">LOCAL DATA</span>
+        </div>
+        <p class="large-value" id="network-ip">--</p>
+        <div id="network-list" class="interface-grid"></div>
+    </article>
 </section>
 
-<section class="extra-page" id="activity-page" hidden>
-    <h1>ACTIVITY LOGS</h1>
-    <p>Recent PHANTOM system events.</p>
-    <div class="panel" id="activity-copy">
-        Activity information will appear here.
+<section class="page-section" id="devices-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">NETWORK / DEVICES</p>
+            <h1>Connected Devices</h1>
+            <p class="page-description">Devices connected to your Wi-Fi.</p>
+        </div>
     </div>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">NETWORK DISCOVERY</p>
+                <h2>Discovered Devices</h2>
+            </div>
+        </div>
+        <div id="device-list" class="interface-grid">Loading devices...</div>
+    </article>
 </section>
 
-<section class="extra-page" id="security-page" hidden>
-    <h1>SECURITY CENTER</h1>
-    <p>Basic local connection status.</p>
-    <div class="panel">
-        <h2>Connection Check</h2>
-        <p id="security-status">Waiting for network information...</p>
+<section class="page-section" id="activity-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">SYSTEM / EVENTS</p>
+            <h1>Activity Logs</h1>
+            <p class="page-description">Recent events recorded by PHANTOM-NETWORK-MONITOR</p>
+        </div>
     </div>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">EVENT HISTORY</p>
+                <h2>Recent Activities</h2>
+            </div>
+        </div>
+        <div id="activity-copy" class="activity-list"></div>
+    </article>
 </section>
 
-<section class="extra-page" id="about-page" hidden>
-    <h1>ABOUT PHANTOM</h1>
-    <div class="panel">
-        <h2>PHANTOM NETWORK MONITOR</h2>
-        <p>Version 1.0.0</p>
-        <p>A network monitoring dashboard built by GHOSTCODER.</p>
+<section class="page-section" id="security-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">SYSTEM / STATUS</p>
+            <h1>Security Center</h1>
+            <p class="page-description">Local network connection status.</p>
+        </div>
     </div>
-</section>
-        <footer>
-            PHANTOM NETWORK MONITOR
-            <span>VERSION 1.0.0 | GHOSTCODER</span>
-        </footer>
 
-    </main>
+    <article class="panel security-panel">
+        <div class="security-symbol">⬡</div>
+        <p class="eyebrow">LOCAL CONNECTION CHECK</p>
+        <h2 id="security-status">WAITING FOR STATUS</h2>
+        <p class="panel-footnote">This page displays connection status.</p>
+    </article>
+</section>
+
+<section class="page-section" id="settings-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">SYSTEM / PREFERENCES</p>
+            <h1>Settings</h1>
+            <p class="page-description">PHANTOM Network monitoring information.</p>
+        </div>
+    </div>
+
+    <article class="panel settings-panel">
+        <div class="setting-row">
+            <div>
+                <strong>Network information</strong>
+                <p>Refreshes every 5 seconds.</p>
+            </div>
+            <span class="panel-tag">5 SEC</span>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Traffic measurements</strong>
+                <p>Refreshes every 2 seconds.</p>
+            </div>
+            <span class="panel-tag">2 SEC</span>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Data source</strong>
+                <p>This computer's operating system.</p>
+            </div>
+            <span class="panel-tag">LOCAL</span>
+        </div>
+    </article>
+</section>
+
+<section class="page-section" id="about-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">PROJECT / INFORMATION</p>
+            <h1>About PHANTOM-NETWORK-MONITOR</h1>
+            <p class="page-description">Your personal network monitoring dashboard.</p>
+        </div>
+    </div>
+
+    <article class="panel about-panel">
+        <div class="about-mark">◈</div>
+        <h2>PHANTOM.NET</h2>
+        <p>PHANTOM is a locally hosted dashboard. It shows network interfaces, connected devices, the local IP address and traffic speeds reported by the computer running the server.</p>
+        <p class="about-credit">Built by EMMANUEL KIPRUTO KURGOI</p>
+        <span class="panel-tag">VERSION 2.1</span>
+    </article>
+</section>
+
+<footer class="footer">
+    <span>PHANTOM.NET / VERSION 2.1</span>
+    <span>LOCAL MONITORING DASHBOARD</span>
+</footer>
+
+</main>
 </div>
 
 <script src="script.js"></script>
 </body>
-</html>
+</html> 

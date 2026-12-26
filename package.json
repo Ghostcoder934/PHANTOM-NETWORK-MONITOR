@@ -1,16 +1,22 @@
+
 {
   "name": "phantom-network-monitor",
-  "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "version": "2.1.0",
+  "description": "A local network monitoring dashboard",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "network-monitor",
+    "phantom",
+    "network-dashboard"
+  ],
+  "author": "Emmanuel Kipruto Kurgoi",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "systeminformation": "^6.1.1"
   }
 }
