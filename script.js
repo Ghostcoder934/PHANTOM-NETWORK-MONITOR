@@ -159,23 +159,12 @@ async function getTrafficData() {
 
         if (!response.ok) throw new Error("Traffic error");
 
-        if (data.status === "UNAVAILABLE") {
-    updateText("download-speed", "Unavailable");
-    updateText("upload-speed", "Unavailable");
-    return;
-}
-
-        updateText("download-speed", "Unavailable");
-        updateText("upload-speed", "Unavailable");
+        console.log("Traffic status:", data.status);
 
     } catch (error) {
         console.log("Traffic error:", error);
-
-        updateText("download-speed", "Unavailable");
-        updateText("upload-speed", "Unavailable");
     }
 }
-
 
 // SIDEBAR NAVIGATION
 function setupNavigation() {
