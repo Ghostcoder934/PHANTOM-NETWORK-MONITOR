@@ -16,7 +16,6 @@ it runs on cloud server.
 
 PHANTOM Network Monitor was built using HTML, CSS, and JavaScript for the frontend, with Node.js and Express.js powering the backend.
 
-its dark cberpunk in colour
 
 ## CHALLENGES FACED
  Difficulties in connecting traffic network like upload speed and download speed  to real time update
