@@ -35,8 +35,10 @@ PHANTOM Network Monitor was built using HTML, CSS, and JavaScript for the fronte
 https://phantom-network-monitor.onrender.com/
 
 ## SCREENSHOTS
-[alt text](image-2.png)
-[alt text](image-1.png)
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/d9929b22-5e7f-4b72-83f1-a36eb6c4bac0" />
+
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/79a46827-6090-460b-8421-5b53d229585f" />
+
 ## DEVELOPER
 
 Emmanuel Kipruto Kurgoi
